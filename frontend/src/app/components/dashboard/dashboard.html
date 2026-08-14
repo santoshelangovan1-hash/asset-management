@@ -1,0 +1,109 @@
+<div class="dashboard">
+
+  <div class="dashboard-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Overview of your organization's assets</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-label">Total Assets</div>
+      <div class="stat-value">{{ totalAssets }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Available</div>
+      <div class="stat-value">{{ availableAssets }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Assigned</div>
+      <div class="stat-value">{{ assignedAssets }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Maintenance</div>
+      <div class="stat-value">{{ maintenanceAssets }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Retired</div>
+      <div class="stat-value">{{ retiredAssets }}</div>
+    </div>
+
+  </div>
+
+  <div class="category-section">
+
+    <h3>Assets by Category</h3>
+
+    <div class="category-list">
+
+      <div class="category-row">
+        <span>Laptop</span>
+        <strong>{{ laptopAssets }}</strong>
+      </div>
+
+      <div class="category-bar">
+        <div
+          class="category-bar-fill"
+          [style.width.%]="totalAssets ? (laptopAssets / totalAssets) * 100 : 0"
+        ></div>
+      </div>
+
+      <div class="category-row">
+        <span>Desktop</span>
+        <strong>{{ desktopAssets }}</strong>
+      </div>
+
+      <div class="category-bar">
+        <div
+          class="category-bar-fill"
+          [style.width.%]="totalAssets ? (desktopAssets / totalAssets) * 100 : 0"
+        ></div>
+      </div>
+
+      <div class="category-row">
+        <span>Monitor</span>
+        <strong>{{ monitorAssets }}</strong>
+      </div>
+
+      <div class="category-bar">
+        <div
+          class="category-bar-fill"
+          [style.width.%]="totalAssets ? (monitorAssets / totalAssets) * 100 : 0"
+        ></div>
+      </div>
+
+      <div class="category-row">
+        <span>Mobile</span>
+        <strong>{{ mobileAssets }}</strong>
+      </div>
+
+      <div class="category-bar">
+        <div
+          class="category-bar-fill"
+          [style.width.%]="totalAssets ? (mobileAssets / totalAssets) * 100 : 0"
+        ></div>
+      </div>
+
+      <div class="category-row">
+        <span>Other</span>
+        <strong>{{ otherAssets }}</strong>
+      </div>
+
+      <div class="category-bar">
+        <div
+          class="category-bar-fill"
+          [style.width.%]="totalAssets ? (otherAssets / totalAssets) * 100 : 0"
+        ></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,186 @@
+<h2>{{ assetToEdit ? 'Edit Asset' : 'Create Asset' }}</h2>
+
+<form [formGroup]="assetForm" (ngSubmit)="submitAsset()">
+
+  <div class="form-group">
+
+    <label for="assetTag">
+      Asset Tag
+    </label>
+
+    <input
+      id="assetTag"
+      type="text"
+      formControlName="assetTag"
+    />
+
+    @if (
+      assetForm.controls.assetTag.touched &&
+      assetForm.controls.assetTag.invalid
+    ) {
+      <small class="error">
+        Asset Tag is required.
+      </small>
+    }
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="assetName">
+      Asset Name
+    </label>
+
+    <input
+      id="assetName"
+      type="text"
+      formControlName="assetName"
+    />
+
+    @if (
+      assetForm.controls.assetName.touched &&
+      assetForm.controls.assetName.invalid
+    ) {
+      <small class="error">
+        Asset Name is required.
+      </small>
+    }
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="category">
+      Category
+    </label>
+
+  <select
+  id="status"
+  formControlName="status"
+>
+  <option value="Available">Available</option>
+  <option value="Assigned">Assigned</option>
+  <option value="Maintenance">Maintenance</option>
+  <option value="Retired">Retired</option>
+  <option value="Lost">Lost</option>
+</select>
+
+    @if (
+      assetForm.controls.category.touched &&
+      assetForm.controls.category.invalid
+    ) {
+      <small class="error">
+        Category is required.
+      </small>
+    }
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="serialNumber">
+      Serial Number
+    </label>
+
+    <input
+      id="serialNumber"
+      type="text"
+      formControlName="serialNumber"
+    />
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="status">
+      Status
+    </label>
+
+    <select
+      id="status"
+      formControlName="status"
+    >
+      <option value="Available">Available</option>
+      <option value="Assigned">Assigned</option>
+      <option value="Under Maintenance">
+        Under Maintenance
+      </option>
+      <option value="Retired">Retired</option>
+    </select>
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="location">
+      Location
+    </label>
+
+    <input
+      id="location"
+      type="text"
+      formControlName="location"
+    />
+
+  </div>
+
+
+  <div class="form-group">
+
+    <label for="purchaseCost">
+      Purchase Cost
+    </label>
+
+    <input
+      id="purchaseCost"
+      type="number"
+      formControlName="purchaseCost"
+    />
+
+    @if (
+      assetForm.controls.purchaseCost.touched &&
+      assetForm.controls.purchaseCost.invalid
+    ) {
+      <small class="error">
+        Purchase cost is required and cannot be negative.
+      </small>
+    }
+
+  </div>
+
+
+  <button
+  type="submit"
+  [disabled]="isSubmitting"
+>
+  {{
+    isSubmitting
+      ? (assetToEdit ? 'Updating...' : 'Creating...')
+      : (assetToEdit ? 'Update Asset' : 'Create Asset')
+  }}
+</button>
+
+</form>
+
+
+@if (successMessage) {
+
+  <p class="success">
+    {{ successMessage }}
+  </p>
+
+}
+
+
+@if (errorMessage) {
+
+  <p class="error">
+    {{ errorMessage }}
+  </p>
+
+}

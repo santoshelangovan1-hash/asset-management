@@ -1,0 +1,128 @@
+<h2>Assets</h2>
+
+<form (ngSubmit)="loadAssets()" class="filters">
+
+  <input
+    type="text"
+    placeholder="Search assets..."
+    [(ngModel)]="searchTerm"
+    name="search"
+  />
+
+  <select
+    [(ngModel)]="selectedCategory"
+    name="category"
+  >
+    <option value="">All Categories</option>
+    <option value="Laptop">Laptop</option>
+    <option value="Desktop">Desktop</option>
+    <option value="Monitor">Monitor</option>
+    <option value="Mobile">Mobile</option>
+  </select>
+
+ <select
+  [(ngModel)]="selectedStatus"
+  name="status"
+>
+  <option value="">All Statuses</option>
+  <option value="Available">Available</option>
+  <option value="Assigned">Assigned</option>
+  <option value="Maintenance">Maintenance</option>
+  <option value="Retired">Retired</option>
+  <option value="Lost">Lost</option>
+</select>
+
+  <button type="submit">Search</button>
+
+  <button
+    type="button"
+    (click)="searchTerm = ''; selectedCategory = ''; selectedStatus = ''; loadAssets()"
+  >
+    Clear
+  </button>
+
+</form>
+
+@if (selectedAsset) {
+
+  <app-asset-form
+    [assetToEdit]="selectedAsset"
+    (assetSaved)="onAssetSaved()"
+  ></app-asset-form>
+
+}
+
+<div class="asset-table-container">
+
+  @if (isLoading) {
+
+    <p class="loading-message">Loading assets...</p>
+
+  } @else if (assets.length === 0) {
+
+    <p class="empty-message">No assets found.</p>
+
+  } @else {
+
+    <table class="asset-table">
+
+      <thead>
+        <tr>
+          <th>Asset Tag</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Serial Number</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Purchase Cost</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (asset of assets; track asset._id) {
+
+          <tr>
+
+            <td>{{ asset.assetTag }}</td>
+
+            <td>{{ asset.assetName }}</td>
+
+            <td>{{ asset.category }}</td>
+
+            <td>{{ asset.serialNumber || '-' }}</td>
+
+            <td>{{ asset.status }}</td>
+
+            <td>{{ asset.location || '-' }}</td>
+
+            <td>{{ asset.purchaseCost ?? '-' }}</td>
+
+            <td>
+  <button
+    type="button"
+    (click)="editAsset(asset)"
+  >
+    Edit
+  </button>
+
+  <button
+  type="button"
+  (click)="deleteAsset(asset)"
+>
+  Delete
+</button>
+</td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+</div>

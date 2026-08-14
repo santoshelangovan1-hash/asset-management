@@ -1,0 +1,43 @@
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px 32px;
+
+  background: #1f2937;
+  color: white;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.app-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.app-nav a {
+  padding: 8px 14px;
+
+  color: #d1d5db;
+  text-decoration: none;
+
+  border-radius: 6px;
+}
+
+.app-nav a:hover {
+  background: #374151;
+  color: white;
+}
+
+.app-nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.app-content {
+  padding: 24px 32px;
+}
